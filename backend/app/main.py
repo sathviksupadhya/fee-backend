@@ -2,7 +2,7 @@ import os
 
 from datetime import date
 from typing import Optional
-
+import os
 from fastapi import (
     FastAPI,
     Depends,
@@ -52,13 +52,17 @@ app = FastAPI(
     title="DanceLedger API",
     version="1.0.0",
 )
-
+FRONTEND_URL = os.getenv(
+    "https://fee-frontend-nine.vercel.app/",
+    "http://localhost:5173",
+)
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:5173",
         "http://127.0.0.1:5173",
+         FRONTEND_URL.rstrip("/"),
     ],
     allow_credentials=True,
     allow_methods=["*"],
