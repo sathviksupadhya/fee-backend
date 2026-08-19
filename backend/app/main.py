@@ -53,23 +53,29 @@ app = FastAPI(
     version="1.0.0",
 )
 
-FRONTEND_URL = os.getenv(
-    "https://fee-frontend-nine.vercel.app",
-    "http://localhost:5173",
-)
+from fastapi.middleware.cors import CORSMiddleware
 
 origins = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
-    FRONTEND_URL.rstrip("/"),
+    "https://fee-frontend-nine.vercel.app",
 ]
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=[
+        "GET",
+        "POST",
+        "PUT",
+        "DELETE",
+        "OPTIONS",
+    ],
+    allow_headers=[
+        "Authorization",
+        "Content-Type",
+    ],
 )
 
 
